@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="WebQuest para Bachillerato Técnico: instalación y configuración de equipos informáticos.">
+<title>WebQuest | Del ensamblaje a la configuración</title>
+<style>
+:root{--navy:#10233f;--blue:#1769aa;--cyan:#20b8c5;--ink:#203047;--muted:#607087;--paper:#f4f7fb;--white:#fff;--line:#dce5ef;--gold:#f5b942}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(125deg,#10233f 0%,#155b91 62%,#20a6b5 100%);color:white;padding:24px max(6vw,22px) 72px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff30;border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 75px #ffffff0a}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1180px;margin:auto}
+.brand{font-weight:800;letter-spacing:.08em;font-size:.9rem}.navlinks{display:flex;gap:14px;flex-wrap:wrap}.navlinks a{color:#eaf7ff;text-decoration:none;font-size:.9rem}
+.hero{max-width:1180px;margin:62px auto 0;position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;color:#a9f3f2;font-weight:800}
+h1{font-size:clamp(2.3rem,5vw,4.3rem);line-height:1.08;max-width:850px;margin:12px 0 18px}.hero p{font-size:1.13rem;max-width:730px;color:#e5f2fb}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.pill{border:1px solid #ffffff55;border-radius:30px;padding:7px 13px;font-size:.84rem;background:#ffffff12}
+main{max-width:1180px;margin:-35px auto 70px;padding:0 20px;position:relative}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);margin:22px 0;box-shadow:0 10px 28px #17324d0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.stat{background:#f4f9fd;border:1px solid #dceaf4;border-radius:14px;padding:17px}.stat strong{display:block;color:var(--blue);font-size:1.05rem}.stat span{color:var(--muted);font-size:.9rem}
+h2{color:var(--navy);font-size:1.65rem;line-height:1.2;margin:0 0 14px}h3{color:#155b91;margin:20px 0 8px}p{margin:9px 0}.lead{font-size:1.05rem;color:#45566d}
+.callout{border-left:4px solid var(--cyan);background:#eefafb;padding:15px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+.steps{counter-reset:step;display:grid;gap:14px}.step{padding:17px 18px 17px 66px;border:1px solid var(--line);border-radius:14px;position:relative;background:#fff}.step:before{counter-increment:step;content:counter(step);position:absolute;left:17px;top:17px;background:var(--blue);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:800}
+.resource{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.resource:last-child{border:0}.icon{font-size:1.6rem}.resource a,.link{color:#1267a5;font-weight:700;text-decoration:none}.resource a:hover,.link:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:10px 16px;border-radius:9px;font-weight:700;border:0;cursor:pointer}.btn.secondary{background:#eaf3fa;color:#155b91}.btn:hover{filter:brightness(.94)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}th,td{padding:12px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#edf5fb;color:#12395e}
+.quiz-question{padding:16px 0;border-bottom:1px solid var(--line)}.quiz-question p{font-weight:700}.quiz-question label{display:block;padding:5px 0;cursor:pointer}.feedback{font-weight:700;margin-top:12px}.good{color:#16804a}.bad{color:#b45309}
+input[type=text],textarea{width:100%;padding:11px;border:1px solid #bdcad8;border-radius:9px;font:inherit}textarea{min-height:105px}
+footer{background:#10233f;color:#d8e7f4;padding:30px 20px;text-align:center}footer a{color:#9fe8ec}
+.small{font-size:.88rem;color:var(--muted)}.tag{display:inline-block;background:#e8f5f8;color:#12616d;padding:4px 9px;border-radius:20px;font-size:.78rem;font-weight:700}
+
+.modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(8,22,40,.72);padding:22px;overflow-y:auto;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-panel{background:#fff;width:min(760px,100%);max-height:92vh;overflow-y:auto;border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 24px 80px #0005;position:relative}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:12px}
+.modal-head h2{margin:9px 0 0}
+.close-modal{border:0;background:#edf3f8;color:#17324d;width:38px;height:38px;border-radius:50%;font-size:1.15rem;cursor:pointer;flex:none}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+body.modal-open{overflow:hidden}
+
+@media(max-width:650px){.navlinks{display:none}.hero{margin-top:42px}.step{padding-left:58px}}
+@media print{header{padding-bottom:35px}main{margin:0 auto}.btn{display:none}.card{box-shadow:none;break-inside:avoid}}
+
+header{padding:18px max(3vw,12px) 28px}
+.table-wrap{max-width:100%;overflow-x:auto}.table-wrap table{min-width:650px}
+
+.navlinks a.tab-link{display:inline-block;padding:7px 11px;border-radius:20px;transition:background .2s,color .2s}
+.navlinks a.tab-link:hover,.navlinks a.tab-link.active{background:#ffffff25;color:#fff}
+main>.tab-panel{animation:tabIn .22s ease}
+@keyframes tabIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.navlinks{display:flex;gap:5px;justify-content:center}.navlinks a.tab-link{font-size:.78rem;padding:6px 8px}}
+
+</style>
+</head>
+<body>
+<header id="inicio">
+<nav><div class="brand">AULA · INFORMÁTICA</div><div class="navlinks">
+<a href="#inicio" class="tab-link active" aria-current="page">Inicio</a><a href="#tarea" class="tab-link">Tarea</a><a href="#proceso" class="tab-link">Proceso</a><a href="#recursos" class="tab-link">Recursos</a><a href="#evaluacion" class="tab-link">Evaluación</a><a href="#reflexion" class="tab-link">Reflexión</a>
+</div></nav>
+<div class="hero">
+<div class="eyebrow">WebQuest · Aprendizaje basado en retos</div>
+<h1>Del ensamblaje a la configuración</h1>
+<p>Conviértete en técnico informático: analiza componentes, prepara un equipo, instala un sistema operativo y demuestra que funciona de forma segura.</p>
+<div class="pills"><span class="pill">Bachillerato Técnico · Nivel 3</span><span class="pill">Módulo INCO-MF054_3</span><span class="pill">5 horas semanales · 195 h/año</span></div>
+</div>
+</header>
+<main>
+<section class="card" id="introduccion">
+<h2>Bienvenida y situación de aprendizaje</h2>
+<p class="lead">Una institución educativa necesita poner en funcionamiento una computadora para el laboratorio. El equipo técnico debe seleccionar componentes compatibles, realizar el montaje, conectar periféricos, instalar y configurar el sistema operativo y entregar un informe que evidencie las pruebas realizadas.</p>
+<div class="callout"><strong>Tu misión:</strong> trabajar como parte de un equipo de soporte técnico y entregar una propuesta técnica clara, segura y documentada. No se trata solo de que la computadora encienda: debe responder a las necesidades del usuario.</div>
+<div class="grid">
+<div class="stat"><strong>Área curricular</strong><span>Informática y Comunicaciones</span></div>
+<div class="stat"><strong>Nivel</strong><span>3 · Bachillerato Técnico</span></div>
+<div class="stat"><strong>Módulo</strong><span>Instalación y Configuración de Equipos Informáticos</span></div>
+<div class="stat"><strong>Modalidad</strong><span>Trabajo colaborativo y práctica guiada</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Objetivos de aprendizaje</h2>
+<ul>
+<li>Identificar los componentes internos y periféricos de un sistema informático y explicar sus funciones.</li>
+<li>Seleccionar herramientas y comprobar la compatibilidad de componentes antes del montaje.</li>
+<li>Aplicar medidas de seguridad durante la manipulación y el ensamblaje.</li>
+<li>Reconocer la función del BIOS/UEFI y verificar la configuración inicial del equipo.</li>
+<li>Instalar y configurar un sistema operativo y sus controladores, de acuerdo con los requisitos del equipo.</li>
+<li>Ejecutar pruebas básicas, identificar incidencias y documentar el trabajo realizado.</li>
+</ul>
+<p class="small">Los objetivos se relacionan con los resultados de aprendizaje y criterios de evaluación del módulo descrito en el currículo de referencia.</p>
+</section>
+
+<section class="card" id="tarea">
+<h2>La tarea: entrega técnica del equipo</h2>
+<p>En equipos de 3 a 4 estudiantes, elaboren un <strong>expediente técnico de instalación</strong> que responda al caso de la institución educativa.</p>
+<div class="grid">
+<div class="stat"><strong>Producto 1</strong><span>Ficha de componentes, herramientas y compatibilidad.</span></div>
+<div class="stat"><strong>Producto 2</strong><span>Secuencia ilustrada del montaje y conexión de periféricos.</span></div>
+<div class="stat"><strong>Producto 3</strong><span>Plan de instalación del sistema operativo y configuración inicial.</span></div>
+<div class="stat"><strong>Producto 4</strong><span>Lista de pruebas, resultados e informe técnico final.</span></div>
+</div>
+<h3>Escenario de trabajo</h3>
+<p>El laboratorio dispone de un presupuesto limitado y requiere una computadora para ofimática, navegación web y actividades educativas. El equipo debe ser compatible, fácil de mantener y seguro para el uso estudiantil.</p>
+</section>
+
+<section class="card" id="proceso">
+<h2>Proceso de trabajo</h2>
+<div class="steps">
+<div class="step"><h3>Investigar y reconocer</h3><p>Identifiquen CPU, placa madre, memoria RAM, almacenamiento, fuente de alimentación, tarjetas de expansión y periféricos. Elaboren una tabla con función, características y precauciones de manipulación.</p><p><span class="tag">Evidencia</span> Tabla ilustrada de componentes.</p></div>
+<div class="step"><h3>Seleccionar y comprobar compatibilidad</h3><p>Seleccionen una combinación de componentes. Comprueben tipo de memoria, socket del procesador, formato de placa, conectores de alimentación, almacenamiento y espacio disponible. Justifiquen la selección según el uso y presupuesto.</p><p><span class="tag">Evidencia</span> Matriz de compatibilidad y herramientas.</p></div>
+<div class="step"><h3>Planificar el montaje seguro</h3><p>Describan el orden de ensamblaje. Incluyan desconexión eléctrica, área limpia y organizada, prevención de descargas electrostáticas, uso correcto de herramientas y consulta de manuales del fabricante. La práctica física debe realizarse con supervisión docente.</p><p><span class="tag">Evidencia</span> Guía ilustrada de montaje y seguridad.</p></div>
+<div class="step"><h3>Configurar BIOS/UEFI y periféricos</h3><p>Expliquen cómo verificar que el equipo reconoce memoria, unidades y dispositivos. Identifiquen el orden de arranque y describan la instalación de teclado, ratón, monitor e impresora, incluyendo controladores cuando correspondan.</p><p><span class="tag">Evidencia</span> Lista de verificación de configuración.</p></div>
+<div class="step"><h3>Instalar el sistema operativo</h3><p>Comparen dos sistemas operativos y sus requisitos. Elijan uno para el escenario, expliquen el tipo de instalación, preparación del almacenamiento, configuración inicial, instalación de controladores y actualizaciones. Pueden practicar en una máquina virtual.</p><p><span class="tag">Evidencia</span> Plan de instalación con capturas o diagramas.</p></div>
+<div class="step"><h3>Probar, corregir y documentar</h3><p>Definan pruebas de arranque, reconocimiento de periféricos, conectividad, audio, vídeo, almacenamiento y funcionamiento general. Registren resultados, incidencias y soluciones propuestas.</p><p><span class="tag">Evidencia</span> Informe técnico final y exposición.</p></div>
+</div>
+</section>
+
+<section class="card" id="recursos">
+<h2>Recursos de aprendizaje</h2>
+<p>Consulten los recursos para investigar y reforzar cada etapa. Los enlaces externos requieren conexión a Internet.</p>
+<div class="resource"><div class="icon">📘</div><div><strong>Documentación curricular</strong><p>Consultar el Módulo 2, especialmente resultados de aprendizaje, criterios de evaluación y contenidos.</p><span class="small">Documento curricular proporcionado por el docente.</span></div></div>
+<div class="resource"><div class="icon">🎥</div><div><strong>Videos educativos</strong><p><a href="https://www.youtube.com/results?search_query=ensamblaje+de+computadoras+paso+a+paso" target="_blank" rel="noopener">Videos: ensamblaje de computadoras paso a paso</a></p><p><a href="https://www.youtube.com/results?search_query=instalar+windows+11+paso+a+paso+oficial" target="_blank" rel="noopener">Videos: instalación de Windows 11</a></p></div></div>
+<div class="resource"><div class="icon">🧪</div><div><strong>Simulador de montaje</strong><p><a href="https://www.pcbuildingsimulator.com/" target="_blank" rel="noopener">PC Building Simulator</a> — recurso de simulación para familiarizarse con piezas y ensamblaje. Verifiquen disponibilidad y requisitos.</p></div></div>
+<div class="resource"><div class="icon">🖥️</div><div><strong>Virtualización</strong><p><a href="https://www.virtualbox.org/" target="_blank" rel="noopener">Oracle VirtualBox</a> — permite crear máquinas virtuales para practicar instalaciones sin modificar el sistema principal. Utilizar imágenes de sistemas operativos obtenidas de fuentes oficiales.</p></div></div>
+<div class="resource"><div class="icon">🧰</div><div><strong>Herramientas y documentación técnica</strong><p><a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener">Descarga e información oficial de Windows 11</a></p><p><a href="https://www.microsoft.com/windows" target="_blank" rel="noopener">Información de Windows</a> · <a href="https://www.ubuntu.com/download/desktop" target="_blank" rel="noopener">Ubuntu Desktop</a></p></div></div>
+<div class="resource"><div class="icon">🧩</div><div><strong>Consulta de compatibilidad</strong><p><a href="https://www.intel.com/content/www/us/en/support.html" target="_blank" rel="noopener">Soporte y especificaciones Intel</a> · <a href="https://www.amd.com/en/support" target="_blank" rel="noopener">Soporte AMD</a></p></div></div>
+<div class="callout"><strong>Uso responsable:</strong> no descarguen controladores ni sistemas operativos desde sitios desconocidos. No abran una fuente de alimentación ni manipulen componentes conectados a la corriente. Realicen el montaje físico únicamente con autorización y supervisión docente.</div>
+</section>
+
+<section class="card" id="evaluacion">
+<h2>Evaluación</h2>
+
+<h3>Rúbrica de evaluación</h3>
+<p>La evaluación combina el expediente técnico, la participación en el equipo, la aplicación de medidas de seguridad y la explicación de los resultados.</p>
+<div class="table-wrap" style="overflow-x:auto">
+<table aria-label="Rúbrica de evaluación de la WebQuest">
+<thead>
+<tr><th>Criterio</th><th>Indicador de logro</th><th>Puntos</th></tr>
+</thead>
+<tbody>
+<tr><td>Identificación y selección</td><td>Reconoce componentes, herramientas y compatibilidad con argumentos técnicos.</td><td>20</td></tr>
+<tr><td>Montaje y seguridad</td><td>Ordena correctamente el procedimiento y contempla medidas de protección.</td><td>20</td></tr>
+<tr><td>Configuración e instalación</td><td>Explica BIOS/UEFI, periféricos, sistema operativo, controladores y actualizaciones.</td><td>25</td></tr>
+<tr><td>Pruebas y documentación</td><td>Define pruebas pertinentes, registra resultados e incidencias con claridad.</td><td>20</td></tr>
+<tr><td>Trabajo colaborativo y exposición</td><td>Participa, comunica con claridad y responde preguntas con fundamento.</td><td>15</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>100</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Comprueba tus conocimientos sobre instalación y configuración de equipos informáticos mediante una evaluación interactiva.</p>
+<div class="callout"><strong>¿Listo para demostrar lo aprendido?</strong><br>Presiona el botón para abrir la evaluación en una ventana independiente dentro del sitio.</div>
+<button class="btn" type="button" onclick="openEvaluation()">Abrir evaluación interactiva ↗</button>
+</section>
+
+<div id="evaluationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="evaluationTitle" aria-hidden="true">
+<div class="modal-panel">
+<div class="modal-head">
+<div><span class="tag">Autoevaluación · 5 preguntas</span><h2 id="evaluationTitle">Evaluación de conocimientos</h2></div>
+<button class="close-modal" type="button" aria-label="Cerrar evaluación" onclick="closeEvaluation()">✕</button>
+</div>
+<p>Selecciona una respuesta por pregunta y pulsa «Calificar» para conocer tu resultado.</p>
+<form id="quiz">
+<div class="quiz-question"><p>1. ¿Qué se debe comprobar antes de ensamblar los componentes?</p>
+<label><input type="radio" name="q1" value="a"> El color de la carcasa solamente.</label>
+<label><input type="radio" name="q1" value="b"> La compatibilidad entre componentes y sus especificaciones.</label>
+<label><input type="radio" name="q1" value="c"> La marca del teclado únicamente.</label></div>
+<div class="quiz-question"><p>2. ¿Cuál es una práctica adecuada antes de manipular componentes internos?</p>
+<label><input type="radio" name="q2" value="a"> Mantener el equipo conectado.</label>
+<label><input type="radio" name="q2" value="b"> Trabajar sobre cualquier superficie húmeda.</label>
+<label><input type="radio" name="q2" value="c"> Desconectar la alimentación y prevenir descargas electrostáticas.</label></div>
+<div class="quiz-question"><p>3. ¿Qué función cumple BIOS/UEFI durante el inicio?</p>
+<label><input type="radio" name="q3" value="a"> Inicializa y permite configurar aspectos básicos del hardware.</label>
+<label><input type="radio" name="q3" value="b"> Sustituye la memoria RAM.</label>
+<label><input type="radio" name="q3" value="c"> Es un periférico de salida.</label></div>
+<div class="quiz-question"><p>4. ¿Qué es un controlador o driver?</p>
+<label><input type="radio" name="q4" value="a"> Un cable de alimentación.</label>
+<label><input type="radio" name="q4" value="b"> Software que permite al sistema operativo comunicarse con un dispositivo.</label>
+<label><input type="radio" name="q4" value="c"> Una herramienta para limpiar el monitor.</label></div>
+<div class="quiz-question"><p>5. ¿Por qué se documentan las pruebas posteriores a la instalación?</p>
+<label><input type="radio" name="q5" value="a"> Para evitar revisar el equipo.</label>
+<label><input type="radio" name="q5" value="b"> Para sustituir los manuales del fabricante.</label>
+<label><input type="radio" name="q5" value="c"> Para evidenciar el funcionamiento, registrar incidencias y comunicar resultados.</label></div>
+<div class="modal-actions">
+<button class="btn" type="button" onclick="gradeQuiz()">Calificar respuestas</button>
+<button class="btn secondary" type="reset" onclick="document.getElementById('result').textContent=''">Reiniciar</button>
+</div>
+<div id="result" class="feedback" aria-live="polite"></div>
+</form>
+</div>
+</div>
+<section class="card" id="reflexion-final">
+<h2>Reflexión final</h2>
+<p>Respondan individualmente y compartan sus conclusiones:</p>
+<ol>
+<li>¿Por qué es importante comprobar la compatibilidad antes del montaje?</li>
+<li>¿Qué riesgos pueden surgir si no se aplican medidas de seguridad?</li>
+<li>¿Qué ventajas ofrece practicar la instalación de sistemas operativos en una máquina virtual?</li>
+<li>¿Qué información no debe faltar en un informe técnico de instalación?</li>
+</ol>
+<h3>Compromiso de aprendizaje</h3>
+<label for="reflection">Escribe una habilidad técnica que has fortalecido y un aspecto que necesitas seguir practicando:</label>
+<textarea id="reflection" placeholder="Mi aprendizaje y próximo paso..."></textarea>
+<button class="btn" onclick="saveReflection()">Guardar reflexión en esta página</button>
+<p id="saved" class="small" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>Conclusión</h2>
+<p>Un técnico informático competente no se limita a instalar piezas o programas: analiza necesidades, selecciona recursos compatibles, trabaja con seguridad, verifica el funcionamiento y documenta cada intervención. Esta WebQuest integra investigación, resolución de problemas y práctica guiada para acercar al estudiante a situaciones reales del entorno profesional.</p>
+<p class="small"><strong>Referencia curricular:</strong> Bachillerato Técnico en Gestión de Infraestructura de Redes y Sistemas Informáticos, Módulo 2: Instalación y Configuración de Equipos Informáticos, Nivel 3, código INCO-MF054_3.</p>
+<a class="btn secondary" href="#inicio">Volver al inicio ↑</a>
+</section>
+</main>
+<footer><strong>WebQuest educativa · Informática y Comunicaciones</strong><br>Material de apoyo para Bachillerato Técnico · Nivel 3<br><span class="small">Los enlaces externos pertenecen a sus respectivos autores y pueden cambiar.</span></footer>
+<script>
+function openEvaluation() {
+  const modal = document.getElementById('evaluationModal');
+  if (!modal) return;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+}
+
+function closeEvaluation() {
+  const modal = document.getElementById('evaluationModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+}
+
+function gradeQuiz() {
+  const answers = { q1: 'b', q2: 'c', q3: 'a', q4: 'b', q5: 'c' };
+  let score = 0;
+  let answered = 0;
+
+  Object.entries(answers).forEach(([question, correct]) => {
+    const selected = document.querySelector('input[name="' + question + '"]:checked');
+    if (selected) {
+      answered++;
+      if (selected.value === correct) score++;
+    }
+  });
+
+  const result = document.getElementById('result');
+  if (!result) return;
+
+  if (answered !== 5) {
+    result.className = 'feedback bad';
+    result.textContent = 'Has respondido ' + answered + ' de 5 preguntas. Completa todas para obtener tu resultado.';
+    return;
+  }
+
+  result.className = 'feedback ' + (score >= 4 ? 'good' : 'bad');
+  result.textContent = 'Resultado: ' + score + ' de 5 respuestas correctas (' + (score * 20) + '%). ' +
+    (score >= 4 ? '¡Excelente trabajo!' : 'Repasa los recursos y vuelve a intentarlo.');
+}
+
+function saveReflection() {
+  const field = document.getElementById('reflection');
+  const status = document.getElementById('saved');
+  if (!field || !status) return;
+
+  if (!field.value.trim()) {
+    status.textContent = 'Escribe tu reflexión antes de guardarla.';
+    return;
+  }
+  status.textContent = 'Reflexión registrada en esta sesión. Recuerda copiarla a tu portafolio para conservarla.';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  const nav = document.querySelector('.navlinks');
+  const main = document.querySelector('main');
+  if (!nav || !main) return;
+
+  const cards = Array.from(main.querySelectorAll(':scope > section.card'));
+
+  // Asignar nombres a las secciones que no tenían identificador.
+  cards.forEach((section, index) => {
+    if (section.id) return;
+    const heading = section.querySelector('h2');
+    const title = heading ? heading.textContent.trim().toLowerCase() : '';
+    if (title.includes('objetivos')) section.id = 'objetivos';
+    else if (title.includes('reflexión')) section.id = 'reflexion-final';
+    else if (title.includes('conclusión')) section.id = 'conclusion';
+    else section.id = 'seccion-' + index;
+  });
+
+  const tabs = {
+    inicio: ['introduccion', 'objetivos'],
+    tarea: ['tarea'],
+    proceso: ['proceso'],
+    recursos: ['recursos'],
+    evaluacion: ['evaluacion'],
+    reflexion: ['reflexion-final', 'conclusion']
+  };
+
+  function activateTab(name, updateHash) {
+    const visible = tabs[name] || tabs.inicio;
+
+    cards.forEach(section => {
+      section.hidden = !visible.includes(section.id);
+    });
+
+    nav.querySelectorAll('.tab-link').forEach(link => {
+      const active = link.getAttribute('href') === '#' + name;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    if (updateHash) history.replaceState(null, '', '#' + name);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  nav.querySelectorAll('.tab-link').forEach(link => {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      activateTab(this.getAttribute('href').substring(1), true);
+    });
+  });
+
+  document.querySelectorAll('a[href="#inicio"]:not(.tab-link)').forEach(link => {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      activateTab('inicio', true);
+    });
+  });
+
+  const initial = location.hash.substring(1);
+  activateTab(tabs[initial] ? initial : 'inicio', false);
+});
+
+document.addEventListener('click', function (event) {
+  const modal = document.getElementById('evaluationModal');
+  if (modal && event.target === modal) closeEvaluation();
+});
+
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape') closeEvaluation();
+});
+</script>
+</body>
+</html>
